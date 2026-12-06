@@ -1,9 +1,11 @@
 import { Chamber } from './chamber';
-import { defaults, difficulties, modes, races, readSave, saveCharacter, skills } from './character';
+import { defaults, difficulties, modes, races, readSave, saveCharacter, skillName, clearGiftDraft, readGiftDraft, writeGiftDraft } from './character';
 import type { Creation } from './character';
 import { OpeningSequence } from './opening';
-import { Conversation, reactionForSkill } from './dialogue/conversation';
+import { Conversation, reactionForGifts } from './dialogue/conversation';
 import type { OpeningState } from './opening';
+import { LibraryView } from './skills/library-view';
+import { SkillSelection } from './skills/selection';
 import './style.css';
 
 const ui = document.querySelector<HTMLDivElement>('#interface')!;
@@ -14,6 +16,10 @@ const sigil = '<span class="sigil" aria-hidden="true"><span>✦</span></span>';
 const arrow = '<span class="arrow" aria-hidden="true"></span>';
 let character: Creation = { ...defaults };
 let saved = readSave();
+let draft = readGiftDraft();
+let library: LibraryView | undefined;
+let selection = new SkillSelection();
+let confirmingGifts = false;
 let chamber: Chamber;
 let openingAssets: Promise<boolean>;
 let conversation: Conversation | undefined;
@@ -42,10 +48,11 @@ function title() {
         <div class="title-rule"><span>✦</span></div>
         <p>When your life on Earth ends, Aeloria, the Goddess of Love and Rebirth, offers you a choice. Who will you become in your next life?</p>
         <div class="title-actions">
+          ${draft ? button('resume-gifts', 'Continue Character Creation ' + arrow, 'primary') : ''}
           ${saved ? button('continue', 'Continue ' + arrow, 'primary') + button('new', 'New Journey', 'quiet') : button('new', 'Begin Reincarnation ' + arrow, 'primary')}
         </div>
       </div>
-      <footer class="title-footer"><span>✧ &nbsp; PHASE ONE</span><span>REINCARNATION CHAMBER &nbsp; / &nbsp; UPDATE 1.3</span></footer>
+      <footer class="title-footer"><span>✧ &nbsp; PHASE ONE</span><span>REINCARNATION CHAMBER &nbsp; / &nbsp; UPDATE 1.4.2</span></footer>
     </main>`;
   focusHeading();
 }
@@ -159,12 +166,10 @@ function choices(field: keyof Creation, label: string, options: readonly Option[
     </label>`).join('')}</fieldset>`;
 }
 
-const abilitySteps = ['mode', 'skills', 'skill-confirmation'] as const;
+const abilitySteps = ['mode'] as const;
 const bodySteps = ['identity', 'race', 'difficulty', 'character-confirmation'] as const;
 const panels = {
   mode: { tab: 'Origin', title: 'Choose your reincarnation', description: 'Decide what you remember when you wake in your next life.' },
-  skills: { tab: 'Gift', title: 'Choose your starting ability', description: 'Aeloria will grant you one ability to begin with.' },
-  'skill-confirmation': { tab: 'Review', title: 'Confirm your ability', description: 'Review the gift you will carry into your next life.' },
   identity: { tab: 'Identity', title: 'Who will you be?', description: 'Give your new self a name and choose a teenage starting age.' },
   race: { tab: 'Race', title: 'Choose your race', description: 'Choose the form you will take in your next life.' },
   difficulty: { tab: 'Difficulty', title: 'Choose a death difficulty', description: 'Set the intended consequences of death for your future journey.' },
@@ -180,7 +185,7 @@ const nameOf = (options: readonly Option[], id: string) => options.find(option =
 function summary() {
   const values = [
     ['Name', '', 'character-name'], ['Starting age', String(character.age)], ['Reincarnation', nameOf(modes, character.mode)],
-    ['Race', nameOf(races, character.race)], ['Starting skill', nameOf(skills, character.skill)], ['Death difficulty', nameOf(difficulties, character.difficulty)],
+    ['Race', nameOf(races, character.race)], ['Starting gifts', character.skillIds.map(skillName).join(', ')], ['Death difficulty', nameOf(difficulties, character.difficulty)],
   ];
   return `<dl class="summary">${values.map(([label, value, id]) => `<div><dt>${label}</dt><dd ${id ? 'data-character-name' : ''}>${value}</dd></div>`).join('')}</dl>`;
 }
@@ -188,14 +193,6 @@ function summary() {
 function content(state: PanelState) {
   switch (state) {
     case 'mode': return choices('mode', 'Reincarnation mode', modes);
-    case 'skills': return choices('skill', 'Starting ability', skills);
-    case 'skill-confirmation': {
-      const ability = skills.find(skill => skill.id === character.skill)!;
-      return `<dl class="summary">
-        <div><dt>Reincarnation</dt><dd>${nameOf(modes, character.mode)}</dd></div>
-        <div><dt>Starting ability</dt><dd>${ability.name}</dd></div>
-      </dl><p>${ability.description}</p>`;
-    }
     case 'identity': return `<div class="identity">
       <label>Character name<input name="name" autocomplete="off" maxlength="32" required placeholder="Enter a name"></label>
       <label>Starting age<select name="age">${Array.from({ length: 7 }, (_, index) => {
@@ -221,8 +218,7 @@ function form(state: PanelState) {
   const steps: readonly PanelState[] = ability ? abilitySteps : bodySteps;
   const index = steps.indexOf(state);
   const panel = panels[state];
-  const submit = state === 'skill-confirmation' ? 'Confirm Ability' :
-    state === 'character-confirmation' ? 'Confirm Appearance & Save' : state === 'skills' ? 'Review Ability' : 'Continue';
+  const submit = state === 'character-confirmation' ? 'Confirm Appearance & Save' : 'Continue';
 
   ui.innerHTML = `
     <main class="creation screen ${ability ? 'ability-selection' : 'body-creation'}">
@@ -268,10 +264,41 @@ function complete() {
 function go(next: OpeningState) {
   if (!opening.advance(next)) return;
   conversation = undefined;
-  if (isPanel(next)) form(next);
+  if (next === 'skills') {
+    chamber.setView('selection');
+    if (library) library.review(false);
+    else library = new LibraryView(ui, chamber, selection, {
+      back: () => {
+        library?.close(false, () => {
+          library = undefined;
+          go('mode');
+        });
+      },
+      review: () => go('skill-confirmation'),
+      cancel: () => go('skills'),
+      confirm: ids => {
+        if (confirmingGifts || opening.state !== 'skill-confirmation') return;
+        try {
+          writeGiftDraft(character.mode, ids);
+        } catch {
+          library?.error('Could not save your gifts. Check whether browser storage is available.');
+          return;
+        }
+        character.skillIds = ids;
+        draft = { mode: character.mode, skillIds: ids };
+        confirmingGifts = true;
+        library?.close(true, () => {
+          library = undefined;
+          confirmingGifts = false;
+          go('appearance-dialogue');
+        });
+      },
+    });
+  } else if (next === 'skill-confirmation') library?.review(true);
+  else if (isPanel(next)) form(next);
   else if (next === 'introduction' || next === 'appearance-dialogue' || next === 'farewell') {
     const node = next === 'introduction' ? 'awakening' : next === 'farewell' ? 'new-form' : 'review';
-    conversation = new Conversation(node, reactionForSkill(character.skill));
+    conversation = new Conversation(node, reactionForGifts(character.skillIds));
     dialogue();
   } else if (next === 'manifestation') {
     ui.innerHTML = '<main class="manifesting screen" aria-label="Your new form is appearing"></main>';
@@ -295,10 +322,10 @@ function continueDialogue(choice?: number) {
 }
 
 const back: Partial<Record<PanelState, PanelState>> = {
-  skills: 'mode', 'skill-confirmation': 'skills', race: 'identity', difficulty: 'race', 'character-confirmation': 'difficulty',
+  race: 'identity', difficulty: 'race', 'character-confirmation': 'difficulty',
 };
 const forward: Partial<Record<PanelState, OpeningState>> = {
-  mode: 'skills', skills: 'skill-confirmation', 'skill-confirmation': 'appearance-dialogue',
+  mode: 'skills',
   identity: 'race', race: 'difficulty', difficulty: 'character-confirmation',
 };
 
@@ -317,10 +344,26 @@ function launch() {
     switch (action) {
       case 'title': go('title'); break;
       case 'new':
-        if (state === 'title') { character = { ...defaults }; go('death'); }
+        if (state === 'title') {
+          clearGiftDraft();
+          draft = undefined;
+          character = { ...defaults };
+          selection = new SkillSelection();
+          go('death');
+        }
         break;
       case 'continue':
         if (state === 'title' && saved) { character = { ...saved.character }; go('ready'); }
+        break;
+      case 'resume-gifts':
+        if (state === 'title' && draft) {
+          const checkpoint = draft;
+          void openingAssets.then(loaded => {
+            if (!loaded || opening.state !== 'title') return;
+            character = { ...defaults, ...checkpoint };
+            go('appearance-dialogue');
+          });
+        }
         break;
       case 'awaken': void awaken(); break;
       case 'line':
@@ -353,7 +396,6 @@ function launch() {
         character.race = target.value as Creation['race'];
         chamber.preview(character.race);
         break;
-      case 'skill': character.skill = target.value as Creation['skill']; break;
       case 'difficulty': character.difficulty = target.value as Creation['difficulty']; break;
     }
   });
@@ -375,6 +417,7 @@ function launch() {
     if (state !== 'character-confirmation') return;
     try {
       saved = saveCharacter(character);
+      draft = undefined;
       go('farewell');
     } catch {
       ui.querySelector('.error')!.textContent = 'The character could not be saved. Check that this browser allows site storage and try again.';

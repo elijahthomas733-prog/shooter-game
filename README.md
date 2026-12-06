@@ -1,6 +1,6 @@
 # Astral Vow
 
-A playable browser prototype of Phase 1, Aeloria’s Celestial Sanctuary, Update 1.3.
+A playable browser prototype of Phase 1, Aeloria’s Celestial Sanctuary, Update 1.4.2.
 
 ## Play locally
 
@@ -13,15 +13,15 @@ npm run dev
 
 Open http://localhost:5173/ on the same machine. In Codex Cloud, use an HTTP preview configured for port 5173 or forward that port over SSH.
 
-Select **Begin Reincarnation**, then **Start Your New Life**. Aeloria begins speaking automatically. Choose a response at conversational pauses. Select **Reveal line** to finish the current line instantly, and **Continue** to advance. Drag the chamber to orbit and scroll to zoom. Review and confirm one starting ability, then respond to Aeloria to enter character creation. Use the rotation buttons to inspect your preview. Confirm your appearance to save, then complete the farewell and select **Begin Your New Life** to reach Reincarnation Ready.
+Select **Begin Reincarnation**, then **Start Your New Life**. Aeloria begins speaking automatically. Choose a response at conversational pauses. Select **Reveal line** to finish the current line instantly, and **Continue** to advance. Drag the chamber to orbit and scroll to zoom. In the Library of Souls, drag the card wall or use its page controls. Search by name or filter by category. Select a card to inspect it, then choose **Acquire Gift** or **Release Gift**. Choose one Divine gift or up to three non-Divine gifts, then use **Review Gifts → Confirm Gifts**. The **Text list** works without pointing at 3D cards. A focused wall also supports arrow keys, Page Up/Down, and Enter. After confirming, respond to Aeloria to enter character creation. Use the rotation buttons to inspect your preview. Confirm your appearance to save, then complete the farewell and select **Begin Your New Life** to reach Reincarnation Ready.
 
-**Continue** on the title screen restores the last completed character. The browser stores one save per origin. Saving a new character replaces the slot.
+**Continue Character Creation** restores confirmed gifts and resumes Aeloria’s conversation. **Continue** restores the last completed character. The browser stores one save per origin. Saving a new character replaces the slot.
 
 ## Export a downloadable browser build
 
 ```sh
 npm run build
-node scripts/export-standalone.mjs "Astral Vow - Update 1.3.html"
+node scripts/export-standalone.mjs "Astral Vow - Update 1.4.2.html"
 ```
 
 Open the exported HTML in a WebGL 2 browser. The sanctuary, Aeloria, and soul are embedded. No network connection is required.
@@ -53,3 +53,5 @@ The current GLB is a static derivative of the provided Meshy FBX and textures. T
 ## GitHub Pages
 
 The Pages workflow builds the game on pushes to `main` and uploads only `dist/` for hosting. Configure the repository's **Settings → Pages → Source** to use **GitHub Actions**. The build uses relative paths so the game can load under the repository's URL path. It runs entirely in the visitor's browser and still needs WebGL 2.
+
+The skill catalog, gift rules, and world-space display live in `src/skills/`. See `public/assets/skills/README.md` for local illustration slots and glyph fallbacks.

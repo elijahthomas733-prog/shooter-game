@@ -1,3 +1,5 @@
+import { LibraryWorld } from './skills/library-world';
+import type { Skill } from './skills/catalog';
 import * as T from 'three';
 import { Aeloria } from './aeloria';
 import { RebirthEffects } from './rebirth-effects';
@@ -64,6 +66,8 @@ export class Chamber {
   private renderer: T.WebGLRenderer;
   private camera = new T.PerspectiveCamera(49, 1, .08, 300);
   private soul = new PlayerSoul(this.scene);
+  private library = new LibraryWorld(this.scene, () => { this.needsRender = true; });
+  private libraryDim = false;
   private forms = new T.Group();
   private manifestation = new Manifestation(previewForms(this.forms, () => figure(this.forms)));
   private race: Creation['race'] = 'human';
@@ -176,6 +180,10 @@ export class Chamber {
         this.soul.animate(time, 0, this.motion.matches);
       }
       this.updateCamera(dt);
+      if (this.libraryDim) this.library.positionSoul(this.camera, this.soul.anchor.position);
+      const pulse = this.library.update(this.camera, this.soul.anchor.position, now, this.motion.matches);
+      this.soul.libraryPulse(pulse);
+      this.renderer.toneMappingExposure = this.libraryDim ? .46 : 1.04;
       if (!this.motion.matches) this.adjustResolution(frameSeconds);
       this.renderer.render(this.scene, this.camera);
     });
@@ -250,6 +258,39 @@ export class Chamber {
     this.qualityFrames = 0;
   }
 
+  showGifts(stage: HTMLElement, skills: readonly Skill[], columns: number) {
+    this.libraryDim = true;
+    this.library.show(stage, skills, columns);
+    this.rebirth.show('gift');
+    this.needsRender = true;
+  }
+
+  decorateGifts(active: string | undefined, ids: readonly string[]) {
+    this.library.decorate(active, new Set(ids));
+    this.needsRender = true;
+  }
+
+  pickGift(x: number, y: number) { return this.library.pick(x, y, this.camera); }
+
+  hoverGift(id: string | undefined) {
+    this.library.hover(id);
+    this.needsRender = true;
+  }
+
+  acquireGift(id: string) { this.library.acquire(id); }
+
+  dissolveGifts() {
+    this.library.dissolve();
+    this.needsRender = true;
+  }
+
+  clearGifts() {
+    this.library.clear();
+    this.libraryDim = false;
+    this.soul.anchor.position.set(.83, 1.4, .24);
+    this.needsRender = true;
+  }
+
   private canOrbit() { return this.view === 'soul'; }
 
   private addContactShadow(x: number, y: number, z: number, diameter: number) {
@@ -296,6 +337,12 @@ export class Chamber {
         this.aimGoal.set(0, 4.25, -7.57);
         break;
       case 'selection':
+        if (this.libraryDim) {
+          this.cameraGoal.set(.2, 3.3, 7.1);
+          this.aimGoal.set(wide ? 1.08 : .25, 1.69, -2.45);
+          break;
+        }
+        // The reincarnation mode screen uses the usual selection framing.
       case 'manifestation':
       case 'preview':
         // Keep the player visible to the right of the form on desktop and

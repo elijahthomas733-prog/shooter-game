@@ -50,6 +50,12 @@ export class PlayerSoul {
     if (this.proceduralCore) this.proceduralCore.visible = false;
   }
 
+  libraryPulse(amount: number) {
+    if (amount <= 0) return;
+    this.effect.root.scale.multiplyScalar(1 + amount * .4);
+    if (this.lamp) this.lamp.intensity *= 1 + amount * 1.8;
+  }
+
   animate(elapsed: number, manifestation = 0, reducedMotion = false) {
     const time = reducedMotion ? 0 : elapsed;
     this.effect.root.position.y = Math.sin(time * 1.65) * .105;

@@ -41,7 +41,7 @@ test('all 81 opening choice combinations converge once and unlock skills', () =>
           expect(result.spoken.filter(line => line === "I'm afraid your previous life has come to an end, my dear.")).toHaveLength(1);
           expect(result.spoken).toContain(promises[promise]);
           expect(result.spoken.includes('Think of them as little seeds of possibility.')).toBe(gift === 1);
-          expect(result.spoken.includes('That depends on how you wish to begin your new life.')).toBe(gift === 2);
+          expect(result.spoken.includes('One Divine blessing takes all of your starting gifts. Otherwise, you may choose up to three gifts of any other rank.')).toBe(gift === 2);
           expect(new Set(result.spoken).size).toBe(result.spoken.length);
         }
       }

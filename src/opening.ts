@@ -1,5 +1,5 @@
 const transitions = {
-  title: ['death', 'ready'],
+  title: ['death', 'ready', 'appearance-dialogue'],
   death: ['transition'],
   transition: ['awakening', 'death'],
   awakening: ['introduction'],

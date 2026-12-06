@@ -27,3 +27,10 @@
 - Preserve the approved `celestial-sanctuary.glb` in `public/assets/environments/divine/celestial-sanctuary/`. Apply runtime staging, batching, and lighting separately from the source model.
 - Keep Aeloria, the soul, gifts, manifestation, and farewell in their approved order. Keep player placement fixed to the sanctuary floor and orbit within the central area. Stop at Reincarnation Ready.
 - Keep the heavenly sky, clouds, distant forms, petals, and motes browser-friendly, with reduced-motion support. Ambient audio awaits a separate approved update.
+
+## Approved Phase 1 update 1.4.2
+
+- Offer the Library of Souls after Aeloria's gift dialogue, before appearance and manifestation. Keep Aeloria, the sanctuary, and the bodiless soul visible.
+- The V0.3 public catalog is the authority for visible skill IDs, names, ranks, categories, and descriptions. Initial gifts allow exactly one Divine skill or one to three non-Divine skills. Preserve the existing reincarnation modes. Never silently replace chosen gifts.
+- Keep world-space rendering, catalog data, and gift rules separate. Retain distinct rank color and acquisition indicator. Ship only licensed, approved production artwork or the supplied fallback glyphs. Keep the anime reference and hidden progression data out of public assets.
+- Save confirmed gift IDs and restore them during character creation. Stop after the library integration. Combat, class restrictions, points, mastery, combinations, secret evolutions, and the testing arena remain outside this update.

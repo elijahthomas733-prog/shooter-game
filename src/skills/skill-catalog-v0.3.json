@@ -1,0 +1,909 @@
+{
+  "rankColors": {
+    "Common": "#b5c7da",
+    "Uncommon": "#64e4a1",
+    "Rare": "#5cbaff",
+    "Epic": "#be8cff",
+    "Legendary": "#f8c86d",
+    "Mythical": "#ff728e",
+    "Divine": "#fff0bd"
+  },
+  "skills": [
+    {
+      "id": "fireball",
+      "name": "Ember Lance",
+      "icon": "flame",
+      "description": "Conjure and launch a small sphere of fire.",
+      "category": "Magic",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "water-drop",
+      "name": "Water Drop",
+      "icon": "drop",
+      "description": "Create a small amount of clean water.",
+      "category": "Magic",
+      "baseRank": "Common"
+    },
+    {
+      "id": "lightning",
+      "name": "Stormcaller",
+      "icon": "bolt",
+      "description": "Discharge electricity toward a target.",
+      "category": "Magic",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "wind-gust",
+      "name": "Gale Palm",
+      "icon": "wind",
+      "description": "Produce a short burst of wind.",
+      "category": "Magic",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "stone-spike",
+      "name": "Earthfang",
+      "icon": "stone",
+      "description": "Raise a small spike of earth.",
+      "category": "Magic",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "frost-touch",
+      "name": "Winter’s Kiss",
+      "icon": "snow",
+      "description": "Cool an object through direct contact.",
+      "category": "Magic",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "light",
+      "name": "Wisp Light",
+      "icon": "spark",
+      "description": "Create a light that follows you.",
+      "category": "Magic",
+      "baseRank": "Common"
+    },
+    {
+      "id": "mist",
+      "name": "Veil of Mist",
+      "icon": "drop",
+      "description": "Generate a thin layer of mist.",
+      "category": "Magic",
+      "baseRank": "Common"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "icon": "flame",
+      "description": "Create a tiny enduring flame.",
+      "category": "Magic",
+      "baseRank": "Common"
+    },
+    {
+      "id": "gravity",
+      "name": "Gravitic Grasp",
+      "icon": "orbit",
+      "description": "Briefly increase the weight of a small object.",
+      "category": "Magic",
+      "baseRank": "Epic"
+    },
+    {
+      "id": "barrier",
+      "name": "Aegis Ward",
+      "icon": "shield",
+      "description": "Create a temporary magical barrier.",
+      "category": "Magic",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "mana-absorption",
+      "name": "Aether Siphon",
+      "icon": "orbit",
+      "description": "Absorb a small amount of ambient magical energy.",
+      "category": "Magic",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "crimson-dragonfire",
+      "name": "Crimson Dragonfire",
+      "icon": "flame",
+      "description": "Unleash a concentrated torrent of dragonlike flame; consumes substantial mana.",
+      "category": "Magic",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "frost-sovereign",
+      "name": "Frost Sovereign",
+      "icon": "snow",
+      "description": "Create a field of biting frost that slows foes and freezes exposed water.",
+      "category": "Magic",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "heavenfall-thunder",
+      "name": "Heavenfall Thunder",
+      "icon": "bolt",
+      "description": "Call a devastating lightning strike on a visible point within range.",
+      "category": "Magic",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "void-rend",
+      "name": "Void Rend",
+      "icon": "orbit",
+      "description": "Tear open a brief spatial rift that damages targets in its path.",
+      "category": "Magic",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "astral-dominion",
+      "name": "Astral Dominion",
+      "icon": "spark",
+      "description": "Shape multiple streams of raw mana into coordinated magical attacks.",
+      "category": "Magic",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "celestial-inferno",
+      "name": "Celestial Inferno",
+      "icon": "flame",
+      "description": "Ignite a broad area with intense magical fire at a steep mana cost.",
+      "category": "Magic",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "swordsmanship",
+      "name": "Blade Adept",
+      "icon": "sword",
+      "description": "Improve familiarity with swords and basic sword techniques.",
+      "category": "Combat",
+      "baseRank": "Common"
+    },
+    {
+      "id": "archery",
+      "name": "Hawkeye Archery",
+      "icon": "bow",
+      "description": "Improve accuracy with a bow.",
+      "category": "Combat",
+      "baseRank": "Common"
+    },
+    {
+      "id": "shield-mastery",
+      "name": "Ironbulwark",
+      "icon": "shield",
+      "description": "Improve control when blocking with shields.",
+      "category": "Combat",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "quick-step",
+      "name": "Phantom Step",
+      "icon": "step",
+      "description": "Move a short distance with a quick burst of speed.",
+      "category": "Combat",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "stone-skin",
+      "name": "Stonehide",
+      "icon": "stone",
+      "description": "Temporarily harden the outer layer of your skin.",
+      "category": "Combat",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "heavy-strike",
+      "name": "Titan Strike",
+      "icon": "hammer",
+      "description": "Deliver a deliberate strike with greater force.",
+      "category": "Combat",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "parry",
+      "name": "Silver Parry",
+      "icon": "sword",
+      "description": "Improve the timing of defensive weapon movements.",
+      "category": "Combat",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "throwing",
+      "name": "Throwing",
+      "icon": "hand",
+      "description": "Improve accuracy when throwing small objects.",
+      "category": "Combat",
+      "baseRank": "Common"
+    },
+    {
+      "id": "balance",
+      "name": "Balance",
+      "icon": "step",
+      "description": "Maintain footing more easily.",
+      "category": "Combat",
+      "baseRank": "Common"
+    },
+    {
+      "id": "grip",
+      "name": "Grip",
+      "icon": "hand",
+      "description": "Hold weapons and tools more securely.",
+      "category": "Combat",
+      "baseRank": "Common"
+    },
+    {
+      "id": "sprint",
+      "name": "Sprint",
+      "icon": "wind",
+      "description": "Briefly increase your running speed.",
+      "category": "Combat",
+      "baseRank": "Common"
+    },
+    {
+      "id": "impact-guard",
+      "name": "Shock Ward",
+      "icon": "shield",
+      "description": "Reduce the force of a single physical impact.",
+      "category": "Combat",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "moonveil-blade",
+      "name": "Moonveil Blade",
+      "icon": "sword",
+      "description": "Release a crescent of magical force from a weapon swing.",
+      "category": "Combat",
+      "baseRank": "Epic"
+    },
+    {
+      "id": "crimson-edge",
+      "name": "Crimson Edge",
+      "icon": "sword",
+      "description": "Infuse a blade with penetrating crimson mana for a short time.",
+      "category": "Combat",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "ninefold-blade",
+      "name": "Ninefold Blade",
+      "icon": "sword",
+      "description": "Execute a sequence of rapid, precise cuts with demanding stamina cost.",
+      "category": "Combat",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "titanbreaker",
+      "name": "Titanbreaker",
+      "icon": "hammer",
+      "description": "Channel an overwhelming blow that can fracture heavy defenses.",
+      "category": "Combat",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "last-bastion",
+      "name": "Last Bastion",
+      "icon": "shield",
+      "description": "Create a powerful temporary ward around yourself and nearby allies.",
+      "category": "Combat",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "starfall-archer",
+      "name": "Starfall Archer",
+      "icon": "bow",
+      "description": "Guide a mana-infused arrow through a curved trajectory toward a visible target.",
+      "category": "Combat",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "icon": "box",
+      "description": "Store small nonliving objects within a separate magical space.",
+      "category": "Utility",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning",
+      "icon": "spark",
+      "description": "Remove dirt and minor impurities from surfaces.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "thread",
+      "name": "Thread",
+      "icon": "thread",
+      "description": "Create and manipulate thin magical threads.",
+      "category": "Utility",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "pebble-creation",
+      "name": "Pebble Creation",
+      "icon": "stone",
+      "description": "Create a handful of tiny stones.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "sticky-hands",
+      "name": "Sticky Hands",
+      "icon": "hand",
+      "description": "Improve your grip on surfaces and objects.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "glowing-fingernails",
+      "name": "Glowing Fingernails",
+      "icon": "spark",
+      "description": "Make your fingernails glow faintly.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "drying",
+      "name": "Drying",
+      "icon": "wind",
+      "description": "Remove a small amount of moisture from fabric.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "minor-repair",
+      "name": "Minor Repair",
+      "icon": "hammer",
+      "description": "Restore small damaged objects.",
+      "category": "Utility",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "marking",
+      "name": "Marking",
+      "icon": "gem",
+      "description": "Leave a small visible magical mark on a surface.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "warming",
+      "name": "Warming",
+      "icon": "flame",
+      "description": "Gently warm a small object.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "sorting",
+      "name": "Sorting",
+      "icon": "box",
+      "description": "Identify differences between similar objects.",
+      "category": "Utility",
+      "baseRank": "Common"
+    },
+    {
+      "id": "float",
+      "name": "Float",
+      "icon": "wind",
+      "description": "Briefly reduce the effect of gravity on yourself.",
+      "category": "Utility",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "wayfarer-s-gate",
+      "name": "Wayfarer’s Gate",
+      "icon": "orbit",
+      "description": "Open a short-lived passage to a nearby location you can clearly perceive.",
+      "category": "Utility",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "aether-forge",
+      "name": "Aether Forge",
+      "icon": "hammer",
+      "description": "Shape raw mana into temporary simple tools and weapons.",
+      "category": "Utility",
+      "baseRank": "Epic"
+    },
+    {
+      "id": "vault-of-echoes",
+      "name": "Vault of Echoes",
+      "icon": "box",
+      "description": "Preserve a limited collection of objects within a stable magical vault.",
+      "category": "Utility",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "appraisal",
+      "name": "Appraisal",
+      "icon": "eye",
+      "description": "Identify basic properties of objects and creatures.",
+      "category": "Knowledge",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "icon": "book",
+      "description": "Improve your ability to remember information.",
+      "category": "Knowledge",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "language",
+      "name": "Language",
+      "icon": "book",
+      "description": "Understand unfamiliar spoken languages more easily.",
+      "category": "Knowledge",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "prediction",
+      "name": "Moment’s Foresight",
+      "icon": "clock",
+      "description": "Occasionally anticipate an approaching movement.",
+      "category": "Knowledge",
+      "baseRank": "Epic"
+    },
+    {
+      "id": "mana-sight",
+      "name": "Aether Sight",
+      "icon": "eye",
+      "description": "Perceive faint traces of magical energy.",
+      "category": "Knowledge",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "map-sense",
+      "name": "Map Sense",
+      "icon": "orbit",
+      "description": "Improve your sense of direction.",
+      "category": "Knowledge",
+      "baseRank": "Common"
+    },
+    {
+      "id": "calculation",
+      "name": "Calculation",
+      "icon": "book",
+      "description": "Perform simple mental calculations more easily.",
+      "category": "Knowledge",
+      "baseRank": "Common"
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "icon": "book",
+      "description": "Improve reading speed and comprehension.",
+      "category": "Knowledge",
+      "baseRank": "Common"
+    },
+    {
+      "id": "copy",
+      "name": "Mirror Art",
+      "icon": "hand",
+      "description": "Temporarily reproduce a simple observed action.",
+      "category": "Knowledge",
+      "baseRank": "Epic"
+    },
+    {
+      "id": "observation",
+      "name": "Observation",
+      "icon": "eye",
+      "description": "Notice small changes in your surroundings.",
+      "category": "Knowledge",
+      "baseRank": "Common"
+    },
+    {
+      "id": "scent-recognition",
+      "name": "Scent Recognition",
+      "icon": "paw",
+      "description": "Recognize familiar scents.",
+      "category": "Knowledge",
+      "baseRank": "Common"
+    },
+    {
+      "id": "echo-recall",
+      "name": "Echo Recall",
+      "icon": "music",
+      "description": "Recall a recently heard sound.",
+      "category": "Knowledge",
+      "baseRank": "Common"
+    },
+    {
+      "id": "chronicle-of-ages",
+      "name": "Chronicle of Ages",
+      "icon": "book",
+      "description": "Recall studied information with exceptional clarity.",
+      "category": "Knowledge",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "oracle-s-glimpse",
+      "name": "Oracle’s Glimpse",
+      "icon": "eye",
+      "description": "Perceive several likely immediate outcomes of an action; none are guaranteed.",
+      "category": "Knowledge",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "arcane-codex",
+      "name": "Arcane Codex",
+      "icon": "book",
+      "description": "Read the structure of familiar spells and identify their casting requirements.",
+      "category": "Knowledge",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "regeneration",
+      "name": "Vital Renewal",
+      "icon": "heart",
+      "description": "Gradually recover from minor physical injuries.",
+      "category": "Life",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "healing-touch",
+      "name": "Merciful Touch",
+      "icon": "heart",
+      "description": "Restore minor injuries through physical contact.",
+      "category": "Life",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "icon": "pot",
+      "description": "Improve your understanding of food preparation.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "plant-growth",
+      "name": "Plant Growth",
+      "icon": "leaf",
+      "description": "Accelerate the growth of small plants.",
+      "category": "Life",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "rest",
+      "name": "Rest",
+      "icon": "moon",
+      "description": "Recover slightly faster while sleeping.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "herbalism",
+      "name": "Herbalism",
+      "icon": "leaf",
+      "description": "Recognize common useful herbs.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "smithing",
+      "name": "Smithing",
+      "icon": "hammer",
+      "description": "Improve familiarity with metalworking.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "icon": "drop",
+      "description": "Improve your ability to fish.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "tailoring",
+      "name": "Tailoring",
+      "icon": "thread",
+      "description": "Improve basic sewing and garment repair.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "breath-control",
+      "name": "Breath Control",
+      "icon": "wind",
+      "description": "Improve control of your breathing.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "poison-resistance",
+      "name": "Venom Ward",
+      "icon": "shield",
+      "description": "Reduce the effects of certain mild poisons.",
+      "category": "Life",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "soothing-voice",
+      "name": "Soothing Voice",
+      "icon": "music",
+      "description": "Speak with a calmer, more reassuring tone.",
+      "category": "Life",
+      "baseRank": "Common"
+    },
+    {
+      "id": "phoenix-renewal",
+      "name": "Phoenix Renewal",
+      "icon": "heart",
+      "description": "Rapidly recover from serious nonfatal injuries at a substantial resource cost.",
+      "category": "Life",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "saint-s-benediction",
+      "name": "Saint’s Benediction",
+      "icon": "heart",
+      "description": "Heal multiple nearby allies and ease common harmful conditions.",
+      "category": "Life",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "verdant-dominion",
+      "name": "Verdant Dominion",
+      "icon": "leaf",
+      "description": "Guide existing plants into protective barriers and useful shapes.",
+      "category": "Life",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "soul-sight",
+      "name": "Soulseer",
+      "icon": "eye",
+      "description": "Perceive faint traces of spiritual energy.",
+      "category": "Spirit",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "monster-taming",
+      "name": "Beast Covenant",
+      "icon": "paw",
+      "description": "Improve your ability to build trust with certain creatures.",
+      "category": "Spirit",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "silence",
+      "name": "Silent Veil",
+      "icon": "moon",
+      "description": "Reduce sound produced by your movements.",
+      "category": "Spirit",
+      "baseRank": "Common"
+    },
+    {
+      "id": "spirit-lantern",
+      "name": "Wraithlight",
+      "icon": "spark",
+      "description": "Create a light visible to certain spiritual beings.",
+      "category": "Spirit",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "dream-recall",
+      "name": "Dream Recall",
+      "icon": "moon",
+      "description": "Remember dreams more clearly.",
+      "category": "Spirit",
+      "baseRank": "Common"
+    },
+    {
+      "id": "soul-whisper",
+      "name": "Whisper of Souls",
+      "icon": "music",
+      "description": "Sense faint echoes of nearby spiritual presences.",
+      "category": "Spirit",
+      "baseRank": "Epic"
+    },
+    {
+      "id": "calm-mind",
+      "name": "Calm Mind",
+      "icon": "heart",
+      "description": "Maintain concentration during mild distractions.",
+      "category": "Spirit",
+      "baseRank": "Common"
+    },
+    {
+      "id": "night-vision",
+      "name": "Nocturne Sight",
+      "icon": "eye",
+      "description": "See more clearly in low light.",
+      "category": "Spirit",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "lucky-charm",
+      "name": "Lucky Charm",
+      "icon": "gem",
+      "description": "Conjure a small decorative magical charm.",
+      "category": "Spirit",
+      "baseRank": "Common"
+    },
+    {
+      "id": "feather-fall",
+      "name": "Sylph’s Descent",
+      "icon": "wind",
+      "description": "Slow a short fall.",
+      "category": "Spirit",
+      "baseRank": "Uncommon"
+    },
+    {
+      "id": "sense-danger",
+      "name": "Omen Sense",
+      "icon": "eye",
+      "description": "Occasionally notice signs of approaching danger.",
+      "category": "Spirit",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "spirit-thread",
+      "name": "Astral Thread",
+      "icon": "thread",
+      "description": "Create a faint thread of spiritual energy.",
+      "category": "Spirit",
+      "baseRank": "Rare"
+    },
+    {
+      "id": "soulbound-pact",
+      "name": "Soulbound Pact",
+      "icon": "paw",
+      "description": "Form a mutual magical pact with a willing compatible creature.",
+      "category": "Spirit",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "astral-projection",
+      "name": "Astral Projection",
+      "icon": "moon",
+      "description": "Temporarily separate awareness from the body while remaining tethered to it.",
+      "category": "Spirit",
+      "baseRank": "Mythical"
+    },
+    {
+      "id": "spirit-sovereignty",
+      "name": "Spirit Sovereignty",
+      "icon": "spark",
+      "description": "Communicate with and command consenting lesser spirits through mana.",
+      "category": "Spirit",
+      "baseRank": "Legendary"
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "icon": "sword",
+      "description": "Receive a divine blessing that accelerates combat learning, strengthens resolve and grants affinity for holy magic.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "sword-master",
+      "name": "Sword Master",
+      "icon": "sword",
+      "description": "Gain extraordinary sword control, precise instincts and accelerated mastery of sword techniques.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "archmage",
+      "name": "Archmage",
+      "icon": "book",
+      "description": "Receive vast magical aptitude, enhanced mana control and exceptional learning across spell disciplines.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "saint",
+      "name": "Saint",
+      "icon": "heart",
+      "description": "Gain exceptional healing aptitude and the ability to cast powerful restorative blessings.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "dragon-sovereign",
+      "name": "Dragon Sovereign",
+      "icon": "flame",
+      "description": "Gain draconic magical affinity, enhanced elemental resistance and the ability to channel a burst of dragonfire.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "lord-of-shadows",
+      "name": "Lord of Shadows",
+      "icon": "moon",
+      "description": "Shape nearby shadows into temporary constructs and conceal your presence in darkness.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "spirit-king",
+      "name": "Spirit King",
+      "icon": "paw",
+      "description": "Perceive spirits clearly and establish powerful voluntary spiritual contracts.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "fateweaver",
+      "name": "Fateweaver",
+      "icon": "thread",
+      "description": "Sense immediate threads of possibility and briefly guide one uncertain outcome, within strict limits.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "celestial-guardian",
+      "name": "Celestial Guardian",
+      "icon": "shield",
+      "description": "Manifest a radiant protective ward and gain exceptional defensive affinity.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "worldwalker",
+      "name": "Worldwalker",
+      "icon": "orbit",
+      "description": "Gain exceptional spatial affinity and teleport a limited distance to a visible safe point.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "sage-of-the-first-light",
+      "name": "Sage of the First Light",
+      "icon": "eye",
+      "description": "Analyze mana patterns with unusual precision and gain extraordinary magical comprehension.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "divine-artificer",
+      "name": "Divine Artificer",
+      "icon": "hammer",
+      "description": "Receive divine aptitude for crafting and shape mana into simple temporary artifacts.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "beast-sovereign",
+      "name": "Beast Sovereign",
+      "icon": "paw",
+      "description": "Understand the intent of many creatures and develop exceptional aptitude for earning their trust.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "starborn-oracle",
+      "name": "Starborn Oracle",
+      "icon": "clock",
+      "description": "Receive fleeting visions of possible immediate futures with substantial concentration and mana costs.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "queen-s-grace",
+      "name": "Queen’s Grace",
+      "icon": "spark",
+      "description": "Radiate a calming divine presence and gain exceptional aptitude for supportive magic; cannot override free will.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    },
+    {
+      "id": "eternal-flame",
+      "name": "Eternal Flame",
+      "icon": "flame",
+      "description": "Conjure a sustained divine flame and gain extraordinary affinity for fire magic.",
+      "category": "Divine",
+      "baseRank": "Divine"
+    }
+  ]
+}

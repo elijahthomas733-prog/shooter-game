@@ -1,18 +1,31 @@
-import type { Creation } from '../character';
+import { skillById } from '../skills/catalog';
 import { aeloriaEnglish } from './aeloria.en';
 import type { Destination } from './types';
 
 export type Reaction = 'power' | 'healing' | 'magic' | 'physical' | 'monster' | 'few' | 'neutral';
 
-const startingReactions: Record<Creation['skill'], Reaction> = {
+const startingReactions: Record<string, Reaction> = {
   appraisal: 'neutral',
   ember: 'magic',
   mending: 'healing',
   step: 'neutral',
 };
 
-export function reactionForSkill(skill: Creation['skill']): Reaction {
-  return startingReactions[skill];
+export function reactionForSkill(skill: string): Reaction {
+  if (Object.hasOwn(startingReactions, skill)) return startingReactions[skill];
+  const gift = skillById.get(skill);
+  if (!gift) return 'neutral';
+  if (['saint', 'healing-touch'].includes(gift.id) || /heal|protect|barrier/i.test(gift.description)) return 'healing';
+  if (gift.baseRank === 'Divine' || gift.baseRank === 'Mythical') return 'power';
+  if (gift.category === 'Combat') return 'physical';
+  if (gift.category === 'Magic') return 'magic';
+  if (/beast|dragon|monster/i.test(gift.description)) return 'monster';
+  return 'neutral';
+}
+
+export function reactionForGifts(ids: readonly string[]): Reaction {
+  const reactions = ids.map(reactionForSkill);
+  return (['healing', 'power', 'magic', 'physical', 'monster'] as const).find(item => reactions.includes(item)) ?? 'neutral';
 }
 
 export class Conversation {

@@ -63,17 +63,60 @@ test('Aeloria guides the player from the soul awakening through the final farewe
   await page.getByRole('radio', { name: /New Soul/ }).check();
   const next = page.getByRole('button', { name: 'Continue', exact: true });
   await next.click();
-  const abilities = page.getByRole('group', { name: 'Starting ability' });
-  await expect(abilities.getByRole('radio')).toHaveCount(4);
-  await abilities.getByRole('radio', { name: /Mending Light/ }).check();
-  await expect(abilities.locator('input:checked')).toHaveCount(1);
-  await page.screenshot({ path: testInfo.outputPath('blessing.png') });
-  await page.getByRole('button', { name: 'Review Ability' }).click();
-  await expect(page.locator('.summary')).toContainText('Mending Light');
-  await page.getByRole('button', { name: 'Back' }).click();
-  await expect(abilities.getByRole('radio', { name: /Mending Light/ })).toBeChecked();
-  await page.getByRole('button', { name: 'Review Ability' }).click();
-  await page.getByRole('button', { name: 'Confirm Ability' }).click();
+  const stage = page.locator('.library-stage');
+  await expect(page.getByRole('heading', {name:'The Library of Souls'})).toBeVisible();
+  await expect(page.locator('[data-pages]')).toContainText('112 gifts');
+  const box = (await stage.boundingBox())!;
+  const firstX = box.x + box.width * .077;
+  const firstY = box.y + box.height / 6 - 7;
+  await page.mouse.click(firstX, firstY);
+  await expect(page.getByRole('heading', {name:'Ember Lance'})).toBeVisible();
+  await page.getByRole('button', {name:'Acquire Gift'}).click();
+  const gifts = page.locator('[data-gifts]');
+  await expect(gifts).toContainText('Ember Lance');
+  await page.mouse.move(firstX + 120, firstY);
+  await page.mouse.down();
+  await page.mouse.move(firstX, firstY, {steps:5});
+  await page.mouse.up();
+  await expect(page.locator('[data-pages]')).toHaveText(/^2 \/ /);
+  await expect(gifts).toContainText('Ember Lance');
+
+  await page.getByRole('button', {name:'Divine', exact:true}).click();
+  await expect(page.locator('[data-pages]')).toContainText('16 gifts');
+  await stage.press('ArrowRight');
+  await expect(page.getByRole('heading', {name:'Hero', exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'Acquire Gift'}).click();
+  await expect(page.locator('[data-message]')).toContainText('Release your other gifts');
+  await page.getByRole('button', {name:'Release Ember Lance'}).click();
+  await page.getByRole('button', {name:'Acquire Gift'}).click();
+  await expect(gifts).toContainText('Hero');
+  await stage.press('ArrowRight');
+  await expect(page.getByRole('heading', {name:'Sword Master', exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'Acquire Gift'}).click();
+  await expect(page.locator('[data-message]')).toContainText('only one Divine');
+  await page.screenshot({path:testInfo.outputPath('library-divine.png')});
+  await page.getByRole('button', {name:'Release Hero'}).click();
+
+  await page.getByRole('button', {name:'All Skills',exact:true}).click();
+  const search = page.getByRole('searchbox', {name:'Search gifts by name'});
+  await search.fill('Merciful Touch');
+  await expect(page.locator('[data-pages]')).toContainText('1 gift');
+  await page.locator('.library-access summary').click();
+  await page.getByRole('button', {name:/Merciful Touch/}).click();
+  await expect(page.locator('[data-inspection] canvas')).toBeVisible();
+  await page.getByRole('button', {name:'Acquire Gift'}).click();
+  await expect(gifts).toContainText('Merciful Touch');
+  await search.fill('');
+  await page.getByRole('button', {name:'Review Gifts'}).click();
+  await expect(page.getByRole('dialog')).toContainText('Merciful Touch');
+  await page.getByRole('button', {name:'Return to Library'}).click();
+  await expect(gifts).toContainText('Merciful Touch');
+  await page.screenshot({path:testInfo.outputPath('library-selected.png')});
+  await page.getByRole('button', {name:'Review Gifts'}).click();
+  await page.getByRole('button', {name:'Confirm Gifts'}).click();
+  await expect(page.locator('[data-reveal]')).toHaveText('All finished, sweetheart?');
+  await page.reload();
+  await page.getByRole('button', {name:'Continue Character Creation'}).click();
   await expect(page.getByRole('textbox', { name: 'Character name' })).toHaveCount(0);
   expect(await nextResponse(page, 'Create Your Character')).toContain('Aww... you wish to protect others?');
 
@@ -86,7 +129,7 @@ test('Aeloria guides the player from the soul awakening through the final farewe
   await next.click();
   await page.getByRole('radio', { name: /Iron Soul/ }).check();
   await next.click();
-  await expect(page.locator('.summary')).toContainText('Mending Light');
+  await expect(page.locator('.summary')).toContainText('Merciful Touch');
   await page.getByRole('button', { name: 'Confirm Appearance & Save' }).click();
   await expect(page.locator('[data-reveal]')).toHaveText('Oh, look at you!');
   await expect(page.getByRole('heading', { name: 'Reincarnation is ready.' })).toHaveCount(0);
@@ -97,7 +140,7 @@ test('Aeloria guides the player from the soul awakening through the final farewe
   await expect(page.getByRole('heading', { name: 'Reincarnation is ready.' })).toBeVisible();
   await page.reload();
   await next.click();
-  for (const value of ['Lyra <&>', '17', 'New Soul', 'Wisp', 'Mending Light', 'Iron Soul']) {
+  for (const value of ['Lyra <&>', '17', 'New Soul', 'Wisp', 'Merciful Touch', 'Iron Soul']) {
     await expect(page.locator('.summary').getByText(value, { exact: true })).toBeVisible();
   }
   expect(errors).toEqual([]);

@@ -1,0 +1,562 @@
+{
+  "fireball": {
+    "file": "fireball.webp",
+    "fallback": "flame",
+    "installed": false
+  },
+  "water-drop": {
+    "file": "water-drop.webp",
+    "fallback": "drop",
+    "installed": false
+  },
+  "lightning": {
+    "file": "lightning.webp",
+    "fallback": "bolt",
+    "installed": false
+  },
+  "wind-gust": {
+    "file": "wind-gust.webp",
+    "fallback": "wind",
+    "installed": false
+  },
+  "stone-spike": {
+    "file": "stone-spike.webp",
+    "fallback": "stone",
+    "installed": false
+  },
+  "frost-touch": {
+    "file": "frost-touch.webp",
+    "fallback": "snow",
+    "installed": false
+  },
+  "light": {
+    "file": "light.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "mist": {
+    "file": "mist.webp",
+    "fallback": "drop",
+    "installed": false
+  },
+  "ember": {
+    "file": "ember.webp",
+    "fallback": "flame",
+    "installed": false
+  },
+  "gravity": {
+    "file": "gravity.webp",
+    "fallback": "orbit",
+    "installed": false
+  },
+  "barrier": {
+    "file": "barrier.webp",
+    "fallback": "shield",
+    "installed": false
+  },
+  "mana-absorption": {
+    "file": "mana-absorption.webp",
+    "fallback": "orbit",
+    "installed": false
+  },
+  "crimson-dragonfire": {
+    "file": "crimson-dragonfire.webp",
+    "fallback": "flame",
+    "installed": false
+  },
+  "frost-sovereign": {
+    "file": "frost-sovereign.webp",
+    "fallback": "snow",
+    "installed": false
+  },
+  "heavenfall-thunder": {
+    "file": "heavenfall-thunder.webp",
+    "fallback": "bolt",
+    "installed": false
+  },
+  "void-rend": {
+    "file": "void-rend.webp",
+    "fallback": "orbit",
+    "installed": false
+  },
+  "astral-dominion": {
+    "file": "astral-dominion.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "celestial-inferno": {
+    "file": "celestial-inferno.webp",
+    "fallback": "flame",
+    "installed": false
+  },
+  "swordsmanship": {
+    "file": "swordsmanship.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "archery": {
+    "file": "archery.webp",
+    "fallback": "bow",
+    "installed": false
+  },
+  "shield-mastery": {
+    "file": "shield-mastery.webp",
+    "fallback": "shield",
+    "installed": false
+  },
+  "quick-step": {
+    "file": "quick-step.webp",
+    "fallback": "step",
+    "installed": false
+  },
+  "stone-skin": {
+    "file": "stone-skin.webp",
+    "fallback": "stone",
+    "installed": false
+  },
+  "heavy-strike": {
+    "file": "heavy-strike.webp",
+    "fallback": "hammer",
+    "installed": false
+  },
+  "parry": {
+    "file": "parry.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "throwing": {
+    "file": "throwing.webp",
+    "fallback": "hand",
+    "installed": false
+  },
+  "balance": {
+    "file": "balance.webp",
+    "fallback": "step",
+    "installed": false
+  },
+  "grip": {
+    "file": "grip.webp",
+    "fallback": "hand",
+    "installed": false
+  },
+  "sprint": {
+    "file": "sprint.webp",
+    "fallback": "wind",
+    "installed": false
+  },
+  "impact-guard": {
+    "file": "impact-guard.webp",
+    "fallback": "shield",
+    "installed": false
+  },
+  "moonveil-blade": {
+    "file": "moonveil-blade.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "crimson-edge": {
+    "file": "crimson-edge.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "ninefold-blade": {
+    "file": "ninefold-blade.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "titanbreaker": {
+    "file": "titanbreaker.webp",
+    "fallback": "hammer",
+    "installed": false
+  },
+  "last-bastion": {
+    "file": "last-bastion.webp",
+    "fallback": "shield",
+    "installed": false
+  },
+  "starfall-archer": {
+    "file": "starfall-archer.webp",
+    "fallback": "bow",
+    "installed": false
+  },
+  "storage": {
+    "file": "storage.webp",
+    "fallback": "box",
+    "installed": false
+  },
+  "cleaning": {
+    "file": "cleaning.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "thread": {
+    "file": "thread.webp",
+    "fallback": "thread",
+    "installed": false
+  },
+  "pebble-creation": {
+    "file": "pebble-creation.webp",
+    "fallback": "stone",
+    "installed": false
+  },
+  "sticky-hands": {
+    "file": "sticky-hands.webp",
+    "fallback": "hand",
+    "installed": false
+  },
+  "glowing-fingernails": {
+    "file": "glowing-fingernails.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "drying": {
+    "file": "drying.webp",
+    "fallback": "wind",
+    "installed": false
+  },
+  "minor-repair": {
+    "file": "minor-repair.webp",
+    "fallback": "hammer",
+    "installed": false
+  },
+  "marking": {
+    "file": "marking.webp",
+    "fallback": "gem",
+    "installed": false
+  },
+  "warming": {
+    "file": "warming.webp",
+    "fallback": "flame",
+    "installed": false
+  },
+  "sorting": {
+    "file": "sorting.webp",
+    "fallback": "box",
+    "installed": false
+  },
+  "float": {
+    "file": "float.webp",
+    "fallback": "wind",
+    "installed": false
+  },
+  "wayfarer-s-gate": {
+    "file": "wayfarer-s-gate.webp",
+    "fallback": "orbit",
+    "installed": false
+  },
+  "aether-forge": {
+    "file": "aether-forge.webp",
+    "fallback": "hammer",
+    "installed": false
+  },
+  "vault-of-echoes": {
+    "file": "vault-of-echoes.webp",
+    "fallback": "box",
+    "installed": false
+  },
+  "appraisal": {
+    "file": "appraisal.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "memory": {
+    "file": "memory.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "language": {
+    "file": "language.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "prediction": {
+    "file": "prediction.webp",
+    "fallback": "clock",
+    "installed": false
+  },
+  "mana-sight": {
+    "file": "mana-sight.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "map-sense": {
+    "file": "map-sense.webp",
+    "fallback": "orbit",
+    "installed": false
+  },
+  "calculation": {
+    "file": "calculation.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "reading": {
+    "file": "reading.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "copy": {
+    "file": "copy.webp",
+    "fallback": "hand",
+    "installed": false
+  },
+  "observation": {
+    "file": "observation.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "scent-recognition": {
+    "file": "scent-recognition.webp",
+    "fallback": "paw",
+    "installed": false
+  },
+  "echo-recall": {
+    "file": "echo-recall.webp",
+    "fallback": "music",
+    "installed": false
+  },
+  "chronicle-of-ages": {
+    "file": "chronicle-of-ages.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "oracle-s-glimpse": {
+    "file": "oracle-s-glimpse.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "arcane-codex": {
+    "file": "arcane-codex.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "regeneration": {
+    "file": "regeneration.webp",
+    "fallback": "heart",
+    "installed": false
+  },
+  "healing-touch": {
+    "file": "healing-touch.webp",
+    "fallback": "heart",
+    "installed": false
+  },
+  "cooking": {
+    "file": "cooking.webp",
+    "fallback": "pot",
+    "installed": false
+  },
+  "plant-growth": {
+    "file": "plant-growth.webp",
+    "fallback": "leaf",
+    "installed": false
+  },
+  "rest": {
+    "file": "rest.webp",
+    "fallback": "moon",
+    "installed": false
+  },
+  "herbalism": {
+    "file": "herbalism.webp",
+    "fallback": "leaf",
+    "installed": false
+  },
+  "smithing": {
+    "file": "smithing.webp",
+    "fallback": "hammer",
+    "installed": false
+  },
+  "fishing": {
+    "file": "fishing.webp",
+    "fallback": "drop",
+    "installed": false
+  },
+  "tailoring": {
+    "file": "tailoring.webp",
+    "fallback": "thread",
+    "installed": false
+  },
+  "breath-control": {
+    "file": "breath-control.webp",
+    "fallback": "wind",
+    "installed": false
+  },
+  "poison-resistance": {
+    "file": "poison-resistance.webp",
+    "fallback": "shield",
+    "installed": false
+  },
+  "soothing-voice": {
+    "file": "soothing-voice.webp",
+    "fallback": "music",
+    "installed": false
+  },
+  "phoenix-renewal": {
+    "file": "phoenix-renewal.webp",
+    "fallback": "heart",
+    "installed": false
+  },
+  "saint-s-benediction": {
+    "file": "saint-s-benediction.webp",
+    "fallback": "heart",
+    "installed": false
+  },
+  "verdant-dominion": {
+    "file": "verdant-dominion.webp",
+    "fallback": "leaf",
+    "installed": false
+  },
+  "soul-sight": {
+    "file": "soul-sight.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "monster-taming": {
+    "file": "monster-taming.webp",
+    "fallback": "paw",
+    "installed": false
+  },
+  "silence": {
+    "file": "silence.webp",
+    "fallback": "moon",
+    "installed": false
+  },
+  "spirit-lantern": {
+    "file": "spirit-lantern.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "dream-recall": {
+    "file": "dream-recall.webp",
+    "fallback": "moon",
+    "installed": false
+  },
+  "soul-whisper": {
+    "file": "soul-whisper.webp",
+    "fallback": "music",
+    "installed": false
+  },
+  "calm-mind": {
+    "file": "calm-mind.webp",
+    "fallback": "heart",
+    "installed": false
+  },
+  "night-vision": {
+    "file": "night-vision.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "lucky-charm": {
+    "file": "lucky-charm.webp",
+    "fallback": "gem",
+    "installed": false
+  },
+  "feather-fall": {
+    "file": "feather-fall.webp",
+    "fallback": "wind",
+    "installed": false
+  },
+  "sense-danger": {
+    "file": "sense-danger.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "spirit-thread": {
+    "file": "spirit-thread.webp",
+    "fallback": "thread",
+    "installed": false
+  },
+  "soulbound-pact": {
+    "file": "soulbound-pact.webp",
+    "fallback": "paw",
+    "installed": false
+  },
+  "astral-projection": {
+    "file": "astral-projection.webp",
+    "fallback": "moon",
+    "installed": false
+  },
+  "spirit-sovereignty": {
+    "file": "spirit-sovereignty.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "hero": {
+    "file": "hero.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "sword-master": {
+    "file": "sword-master.webp",
+    "fallback": "sword",
+    "installed": false
+  },
+  "archmage": {
+    "file": "archmage.webp",
+    "fallback": "book",
+    "installed": false
+  },
+  "saint": {
+    "file": "saint.webp",
+    "fallback": "heart",
+    "installed": false
+  },
+  "dragon-sovereign": {
+    "file": "dragon-sovereign.webp",
+    "fallback": "flame",
+    "installed": false
+  },
+  "lord-of-shadows": {
+    "file": "lord-of-shadows.webp",
+    "fallback": "moon",
+    "installed": false
+  },
+  "spirit-king": {
+    "file": "spirit-king.webp",
+    "fallback": "paw",
+    "installed": false
+  },
+  "fateweaver": {
+    "file": "fateweaver.webp",
+    "fallback": "thread",
+    "installed": false
+  },
+  "celestial-guardian": {
+    "file": "celestial-guardian.webp",
+    "fallback": "shield",
+    "installed": false
+  },
+  "worldwalker": {
+    "file": "worldwalker.webp",
+    "fallback": "orbit",
+    "installed": false
+  },
+  "sage-of-the-first-light": {
+    "file": "sage-of-the-first-light.webp",
+    "fallback": "eye",
+    "installed": false
+  },
+  "divine-artificer": {
+    "file": "divine-artificer.webp",
+    "fallback": "hammer",
+    "installed": false
+  },
+  "beast-sovereign": {
+    "file": "beast-sovereign.webp",
+    "fallback": "paw",
+    "installed": false
+  },
+  "starborn-oracle": {
+    "file": "starborn-oracle.webp",
+    "fallback": "clock",
+    "installed": false
+  },
+  "queen-s-grace": {
+    "file": "queen-s-grace.webp",
+    "fallback": "spark",
+    "installed": false
+  },
+  "eternal-flame": {
+    "file": "eternal-flame.webp",
+    "fallback": "flame",
+    "installed": false
+  }
+}

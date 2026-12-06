@@ -170,12 +170,12 @@ export const aeloriaEnglish: DialogueScript = {
   "gifts": {
     scene: 4,
     lines: lines("gifts", [
-      "Now then! We should probably prepare you for your little adventure.",
-      "I wouldn't dream of sending you into another world completely unprepared.",
-      "That would make me a rather terrible goddess, wouldn't it?",
-      "As my gift to you, I shall allow you to choose the abilities you wish to carry into your next life.",
-      "Perhaps you wish to wield extraordinary magic? Become a magnificent swordsman? Or possess abilities that even the greatest scholars cannot comprehend?",
-      "Whatever your dream may be, choose what feels right for you.",
+      "Oh, sweetheart! I have something rather special prepared for you.",
+      "Among these gifts are abilities that even the mightiest mortals could spend their entire lives dreaming of possessing.",
+      "I can grant you one Divine blessing, or you may freely choose up to three of my other gifts.",
+      "Would you like to become a legendary swordsman? A magnificent mage? Perhaps a hero whose name will be remembered for centuries?",
+      "Hehe... although, between you and me, the most extraordinary gifts aren't always the ones that look the prettiest.",
+      "Choose whatever makes your heart flutter, my dear. This is your story, after all.",
     ], {
       0: ["serene", "blessing"],
       2: ["soft-laughter", "cover-mouth"],
@@ -199,9 +199,9 @@ export const aeloriaEnglish: DialogueScript = {
   "ability-limits": {
     scene: 4,
     lines: lines("ability-limits", [
-      "That depends on how you wish to begin your new life.",
-      "Some souls prefer a balanced beginning. Others leave their fate entirely to chance.",
-      "And some, well... they would like enough power to frighten the heavens themselves.",
+      "One Divine blessing takes all of your starting gifts. Otherwise, you may choose up to three gifts of any other rank.",
+      "Take your time. You can release any gift and make a different choice before you confirm.",
+      "And some souls, well... would like enough power to frighten the heavens themselves.",
       "I suppose everyone has their own idea of an adventure.",
     ], {
       0: ["thoughtful", "idle"],

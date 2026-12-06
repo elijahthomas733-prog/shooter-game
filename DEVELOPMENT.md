@@ -113,3 +113,28 @@ Reviewed rendered Chromium captures of the title, exploration camera, orbit, and
 - Inspected the rendered wide title, soul and orbit views, ability selection, manifestation, farewell, and 430 × 850 dialogue layout. The final browser checks reported no console errors.
 - Verified that the embedded preview GLB, public GLB, and standalone GLB match byte for byte.
 - A short animated dialogue sample at 960 × 600 reached about 5.3 animation callbacks per second in Chromium SwiftShader after automatic canvas scaling. The Cloud environment has no hardware GPU, so hardware frame rates and device coverage remain unverified. Reduced-motion mode redraws only on scene changes and camera input.
+
+## Phase 1 — Update 1.4.2
+
+- Replaced the old initial gift input with a panoramic Three.js wall. The 112-record V0.3 JSON is preserved byte for byte. Rank color, card focus, and gold acquisition marks are separate.
+- The library displays a page-sized working set of up to 18 cards (12 on narrow screens). Search, categories, page buttons, horizontal drag, stage keyboard controls, and a text list all share the same items and selection.
+- Inspection shows the current description and rank, with a larger glyph or approved local image. All 112 IDs have local WebP slots. The supplied glyph artwork fills each slot until final illustrations are installed.
+- The free-choice rules are one Divine or one to three non-Divine gifts. No points or class or race restrictions apply. Memorybound and New Soul retain their existing memory descriptions and use the same gift rules, since the previous build shared one gift system and specified no mode-specific gift rules.
+- Acquisition adds a gold outline and sends a light trail to the existing soul. Confirmation dissolves the cards and restores Aeloria's dialogue and camera. Reduced-motion settings skip the timed particles and transitions.
+- A confirmed gift checkpoint resumes at Aeloria's post-selection conversation after reload. Completed characters store an array of exact stable IDs in version 2 of the existing slot. Version 1 saves retain their exact original gift and display name, including any retired gift. Confirming an appearance clears the checkpoint; partially entered appearance details are not checkpointed.
+- No supplied concept imagery, hidden progression data, or preliminary gameplay effects were included in the public assets.
+
+### Changed files
+
+- `src/skills/` owns the public catalog, rank metadata, artwork slots, the visible card wall, inspection and review UI, and pure selection rules.
+- `src/main.ts`, `src/opening.ts`, and `src/character.ts` connect the library to the existing opening, draft persistence, and versioned saves.
+- `src/chamber.ts`, `src/player-soul.ts`, `src/style.css`, and `src/dialogue/` integrate camera, lighting, effects, and the new Aeloria lines.
+- `tests/skills.spec.ts`, `tests/chamber.spec.ts`, and `tests/dialogue.spec.ts` cover the catalog, the restrictions, the full opening, and save continuity.
+
+### Update 1.4.2 verification
+
+- Built the GitHub Pages and standalone HTML versions with TypeScript and Vite. The embedded GLBs still trigger the existing Vite bundle-size advisory.
+- Nine Playwright tests passed against the standalone build with networking disabled. Browser coverage includes raycast inspection, drag paging without acquiring a gift, search, the text list, mode and gift persistence, rejecting mixed and double-Divine choices, canceling review, resuming with confirmed IDs, and completing Aeloria's appearance and farewell scenes.
+- Verified three Mythical gifts and fourth-gift rejection through the browser controls and selection tests. Verified all 112 unique IDs, exact rank totals, seven approved colors, and the absence of future-progression fields in the shipped catalog.
+- Reviewed desktop and 430 × 850 screenshots, including all seven rank colors across views, glyph fallbacks, the separate gold acquisition mark, and the light trail traveling from a card to the soul. Exercised the animated confirmation dissolve without browser errors.
+- A short 960 × 640 software-rendered Chromium sample reported about 2.4 animation callbacks per second while another browser test was running. Hardware GPU performance and device-specific frame rates remain unverified.
