@@ -43,9 +43,9 @@ function title() {
     <main class="title-screen screen">
       <header class="topline">${badge('Aeloria’s Celestial Sanctuary')}<span class="edition">CHAPTER I <i></i> THE AFTERLIFE</span></header>
       <div class="title-content">
-        <div class="eyebrow title-kicker"><i></i> A LIFE BEYOND EARTH</div>
-        <h1 tabindex="-1">Astral<br> <em>Vow</em></h1>
-        <div class="title-rule"><span>✦</span></div>
+        <div class="title-crest" aria-hidden="true"><span>✧</span><b>✦</b><span>✧</span></div>
+        <h1 tabindex="-1">Astral <em>Vow</em></h1>
+        <div class="eyebrow title-kicker">A Life Beyond Earth</div>
         <p>When your life on Earth ends, Aeloria, the Goddess of Love and Rebirth, offers you a choice. Who will you become in your next life?</p>
         <div class="title-actions">
           ${draft ? button('resume-gifts', 'Continue Character Creation ' + arrow, 'primary') : ''}
@@ -110,7 +110,10 @@ function dialogue() {
     <main class="dialogue soul-dialogue screen" data-scene="${node.scene}">
       ${inBody ? '' : '<div class="soul-controls"><span><kbd>DRAG</kbd> Orbit</span><span><kbd>SCROLL</kbd> Zoom</span></div>'}
       <section class="dialogue-box" aria-label="Conversation">
-        <h1 class="speaker" tabindex="-1">Aeloria</h1>
+        <header class="dialogue-heading">
+          <h1 class="speaker" tabindex="-1">Aeloria</h1>
+          ${inBody ? '' : button('skip-dialogue', 'Skip Dialogue', 'quiet')}
+        </header>
         <p class="spoken-line"><span class="sr-only">${text}</span><span data-reveal aria-hidden="true"></span></p>
         <div class="actions">
           ${button('line', 'Reveal line', 'quiet')}
@@ -263,6 +266,7 @@ function complete() {
 
 function go(next: OpeningState) {
   if (!opening.advance(next)) return;
+  finishReveal?.();
   conversation = undefined;
   if (next === 'skills') {
     chamber.setView('selection');
@@ -366,6 +370,10 @@ function launch() {
         }
         break;
       case 'awaken': void awaken(); break;
+      case 'skip-dialogue':
+        if (state === 'introduction') go('mode');
+        else if (state === 'appearance-dialogue') go('manifestation');
+        break;
       case 'line':
         if (finishReveal) finishReveal();
         else continueDialogue();

@@ -159,7 +159,7 @@ export class Chamber {
       const dt = Math.min(frameSeconds, .05);
       this.previous = now;
       this.elapsed += Math.min(frameSeconds, .15);
-      if (this.view === 'black') return;
+      if (this.view === 'black' || this.view === 'title') return;
       if (this.motion.matches && !this.needsRender) return;
       this.needsRender = false;
       const time = this.motion.matches ? 0 : this.elapsed;
@@ -313,10 +313,6 @@ export class Chamber {
   private updateCamera(dt: number) {
     const wide = this.camera.aspect > 1.2 && innerWidth > 970;
     switch (this.view) {
-      case 'title':
-        this.cameraGoal.set(wide ? -10.9 : -4, 9.3, wide ? 21.6 : 24.5);
-        this.aimGoal.set(wide ? -4.85 : 0, 1.85, -.80);
-        break;
       case 'awakening':
         this.cameraGoal.set(wide ? -1.65 : -.55, 3.85, 9.1);
         this.aimGoal.set(.1, 1.48, -2.3);

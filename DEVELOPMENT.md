@@ -138,3 +138,8 @@ Reviewed rendered Chromium captures of the title, exploration camera, orbit, and
 - Verified three Mythical gifts and fourth-gift rejection through the browser controls and selection tests. Verified all 112 unique IDs, exact rank totals, seven approved colors, and the absence of future-progression fields in the shipped catalog.
 - Reviewed desktop and 430 × 850 screenshots, including all seven rank colors across views, glyph fallbacks, the separate gold acquisition mark, and the light trail traveling from a card to the soul. Exercised the animated confirmation dissolve without browser errors.
 - A short 960 × 640 software-rendered Chromium sample reported about 2.4 animation callbacks per second while another browser test was running. Hardware GPU performance and device-specific frame rates remain unverified.
+
+## Title screen and opening dialogue
+
+- The home screen uses an optimized WebP generated from the requested citadel reference. The centered gold wordmark and start controls remain readable over the full-bleed art. Narrow screens crop toward the citadel. The title screen uses a static backdrop, so the Three.js scene does not draw behind it.
+- **Skip Dialogue** is available during Aeloria's introduction and post-gift conversation. It advances to reincarnation mode selection or character manifestation, respectively. The Library of Souls, gift confirmation, saved gifts, and the farewell follow their existing paths.

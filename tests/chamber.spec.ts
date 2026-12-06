@@ -173,3 +173,28 @@ test('reveals the current line without advancing it and ignores an invalid save'
   expect(revealed).toBe("Goodness, aren't you a precious little thing?");
   await expect(nextLine).toBeVisible();
 });
+
+test('skips both opening conversations and preserves the required gift choice', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Begin Reincarnation' }).click();
+  await page.getByRole('button', { name: 'Start Your New Life' }).click();
+  const skip = page.getByRole('button', { name: 'Skip Dialogue' });
+  await skip.click();
+  await expect(page.getByRole('heading', { name: 'Choose your reincarnation' })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'The Library of Souls' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Review Gifts' })).toBeDisabled();
+  await page.getByRole('searchbox', { name: 'Search gifts by name' }).fill('Water Drop');
+  await page.locator('.library-stage').press('ArrowRight');
+  await page.getByRole('button', { name: 'Acquire Gift' }).click();
+  await page.getByRole('button', { name: 'Review Gifts' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Water Drop');
+  await page.getByRole('button', { name: 'Confirm Gifts' }).click();
+  await skip.click();
+  await expect(page.getByRole('textbox', { name: 'Character name' })).toBeVisible();
+  const draft = await page.evaluate(() => JSON.parse(localStorage.getItem('astral-vow.confirmed-gifts')!));
+  expect(draft.skillIds).toEqual(['water-drop']);
+  expect(errors).toEqual([]);
+});
