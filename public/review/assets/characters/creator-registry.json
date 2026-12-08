@@ -1,0 +1,313 @@
+{
+  "bases": [
+    {
+      "status": "ready",
+      "id": "t-pose-hero",
+      "name": "T-Pose Hero",
+      "source": "T_Pose_Hero_20261206.glb",
+      "model": "assets/characters/base/t-pose-hero.glb",
+      "animatedModel": "assets/characters/human/male/hero-rig.glb",
+      "headBone": "Head",
+      "anchor": [
+        0,
+        1.647,
+        0.05
+      ],
+      "baldThumbnail": "assets/characters/thumbnails/bald.webp",
+      "triangleCount": 99999
+    }
+  ],
+  "hairstyles": [
+    {
+      "status": "ready",
+      "id": "layered-anime",
+      "name": "Layered Anime",
+      "source": "Black_Anime_Low_Poly_Hair_20261112.glb",
+      "model": "assets/characters/hair/layered-anime.glb",
+      "thumbnail": "assets/characters/thumbnails/layered-anime.webp",
+      "triangleCount": 15109,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "midnight-spikes",
+      "name": "Midnight Spikes",
+      "source": "Midnight_Spikes_20261027.glb",
+      "model": "assets/characters/hair/midnight-spikes.glb",
+      "thumbnail": "assets/characters/thumbnails/midnight-spikes.webp",
+      "triangleCount": 35460,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "midnight-tousled",
+      "name": "Midnight Tousled",
+      "source": "Midnight_Tousled_Hair_20261204.glb",
+      "model": "assets/characters/hair/midnight-tousled.glb",
+      "thumbnail": "assets/characters/thumbnails/midnight-tousled.webp",
+      "triangleCount": 35463,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "midnight-ponytail",
+      "name": "Midnight Ponytail",
+      "source": "Midnight_Ponytail_20261202.glb",
+      "model": "assets/characters/hair/midnight-ponytail.glb",
+      "thumbnail": "assets/characters/thumbnails/midnight-ponytail.webp",
+      "triangleCount": 42539,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "shadowtail-bob",
+      "name": "Shadowtail Bob",
+      "source": "Shadowtail_Bob_20261114.glb",
+      "model": "assets/characters/hair/shadowtail-bob.glb",
+      "thumbnail": "assets/characters/thumbnails/shadowtail-bob.webp",
+      "triangleCount": 33208,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "textured-mullet",
+      "name": "Textured Mullet",
+      "source": "Mullet_Hairstyle_20261126_fbx.glb",
+      "model": "assets/characters/hair/textured-mullet.glb",
+      "thumbnail": "assets/characters/thumbnails/textured-mullet.webp",
+      "triangleCount": 62194,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "crimson-topknot",
+      "name": "Crimson Topknot",
+      "source": "Roblox_Hair_Full_Back_20261019.glb",
+      "model": "assets/characters/hair/crimson-topknot.glb",
+      "thumbnail": "assets/characters/thumbnails/crimson-topknot.webp",
+      "triangleCount": 32182,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "midnight-tresses",
+      "name": "Midnight Tresses",
+      "source": "Midnight_Tresses_with_Chains_20260804.glb",
+      "model": "assets/characters/hair/midnight-tresses.glb",
+      "thumbnail": "assets/characters/thumbnails/midnight-tresses.webp",
+      "triangleCount": 58854,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "swept-pompadour",
+      "name": "Swept Pompadour",
+      "source": "Pompadour_silhouette_20260803.glb",
+      "model": "assets/characters/hair/swept-pompadour.glb",
+      "thumbnail": "assets/characters/thumbnails/swept-pompadour.webp",
+      "triangleCount": 49801,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "id": "russet-sweep",
+      "name": "Russet Sweep",
+      "source": "\u04131\u041f2_20260416.glb",
+      "model": "assets/characters/hair/russet-sweep.glb",
+      "thumbnail": "assets/characters/thumbnails/russet-sweep.webp",
+      "triangleCount": 33231,
+      "fits": {
+        "t-pose-hero": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "profileVersion": 1
+        }
+      }
+    }
+  ],
+  "reviewCandidates": [
+    {
+      "source": "Shadowbound_Helm_20260813.glb",
+      "category": "headgear",
+      "status": "review"
+    },
+    {
+      "source": "Silken_Frost_20260102.glb",
+      "category": "hair",
+      "status": "review",
+      "reason": "Fragmented strands and discontinuous crown in compact source"
+    }
+  ]
+}
